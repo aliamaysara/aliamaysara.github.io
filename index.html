@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alia Maysara portfolio</title>
+<meta name="description" content="Portfolio of Alia Maysara: graphic design, video editing, content creation and game design.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Allura&family=Anton&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ===== EDIT: tukar warna di sini ===== */
+:root{
+  --dark:#8c0d48;
+  --hot:#f56aa6;
+  --light:#ffe3ed;
+  --paper:#fff8fa;
+  --accent:#ffe08a;
+  --text:#5e3a4b;
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{font:400 17px/1.6 Montserrat,system-ui,sans-serif;color:var(--text);background:var(--paper);overflow-wrap:break-word}
+img{display:block;width:100%;height:100%;object-fit:cover}
+a{color:inherit}
+a:focus-visible{outline:3px solid var(--hot);outline-offset:4px}
+h2{font:400 clamp(2.5rem,6vw,4.4rem)/1.1 Anton,Impact,sans-serif;text-transform:uppercase;color:var(--dark);margin-bottom:32px}
+h2.sm{font-size:clamp(2rem,4vw,2.8rem);margin-bottom:24px}
+h3{font-size:1.1rem;font-weight:700;line-height:1.35;color:var(--dark)}
+.wrap{width:min(1120px,100% - 40px);margin-inline:auto}
+section{padding:clamp(60px,8vw,96px) 0}
+.pink{background:var(--light)}
+
+header{position:sticky;top:0;z-index:5;background:var(--dark);color:#fff}
+header .wrap{display:flex;justify-content:space-between;align-items:center;min-height:64px}
+header a{text-decoration:none;font-weight:600;font-size:.95rem;padding:10px 0}
+header a:hover{color:var(--accent)}
+nav{display:flex;gap:clamp(14px,3vw,36px)}
+
+.hero{background:var(--light);overflow:hidden}
+.stage{position:relative;container-type:inline-size;height:min(56vw,640px)}
+.stage h1{position:absolute;inset:0;font-weight:400;color:var(--dark)}
+.word{position:absolute;left:0;top:7cqw;width:100%;text-align:center;white-space:nowrap;font:400 26cqw/1.2 Anton,Impact,sans-serif;color:var(--hot);text-transform:uppercase}
+.sig{position:absolute;left:1cqw;top:2.6cqw;z-index:1;font:400 11cqw/1 Allura,cursive;white-space:nowrap;transform:rotate(-4deg);transform-origin:left bottom}
+.me{position:absolute;z-index:2;left:50%;top:15cqw;width:36cqw;transform:translateX(-50%)}
+.me img{height:auto}
+.role{position:absolute;z-index:3;left:0;bottom:44px;font-weight:500;color:var(--dark)}
+.role p{margin-bottom:16px;max-width:22ch}
+.right{position:absolute;z-index:3;right:0;bottom:44px}
+.btn{display:inline-flex;align-items:center;gap:12px;background:var(--dark);color:#fff;text-decoration:none;font-weight:600;padding:14px 26px;border-radius:99px;transition:background .2s,color .2s}
+.btn.alt{background:var(--hot);color:#4a0424}
+.btn:hover{background:var(--accent);color:var(--dark)}
+.arr{width:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+.about{display:grid;grid-template-columns:1.25fr 1fr;gap:clamp(32px,7vw,96px);align-items:center;background:none}
+.about p{font-size:clamp(1.05rem,1.8vw,1.25rem);max-width:42ch}
+.about p+p{margin-top:18px}
+.about .photo{aspect-ratio:4/5;max-width:380px;width:100%;border-radius:10px;overflow:hidden;justify-self:end}
+
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:64px clamp(32px,7vw,96px)}
+.entry+.entry{margin-top:26px}
+.when{font-weight:600;font-size:.95rem;color:#c2286f}
+.grad{aspect-ratio:4/5;width:min(100%,280px);margin-top:28px;border-radius:10px;overflow:hidden}
+.full{grid-column:1/-1}
+.four{display:grid;grid-template-columns:1fr 1fr;gap:36px 28px}
+.four .shot{aspect-ratio:3/2}
+.tools{list-style:none;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.tools li{display:flex;align-items:center;gap:16px;font-weight:700;color:var(--dark);line-height:1.3}
+.tools b{flex:none;width:64px;height:64px;border-radius:15px;display:grid;place-items:center;font-size:1.55rem}
+.tools svg{width:34px;fill:none;stroke:currentColor;stroke-width:1.8}
+
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:40px 28px}
+.big{grid-column:span 2}
+.card{display:block;text-decoration:none}
+.shot{position:relative;aspect-ratio:16/10;border-radius:8px;overflow:hidden;margin-bottom:16px;display:grid;place-items:center;background:repeating-linear-gradient(135deg,#f9a9ca 0 1.5px,transparent 1.5px 10px) #fcc9dd}
+.big .shot{aspect-ratio:16/9}
+.shot img{position:absolute;inset:0}
+.shot span{margin:10px;text-align:center;background:var(--dark);color:#fff;font-size:.85rem;padding:8px 14px;border-radius:6px}
+.feature{display:grid;grid-template-columns:1.5fr 1fr;gap:clamp(24px,4vw,48px);align-items:center}
+.feature img,.thumbs img{height:auto;aspect-ratio:16/9;border-radius:8px}
+.feature h3{font:400 clamp(1.9rem,3.6vw,2.8rem)/1.15 Anton,Impact,sans-serif;margin-bottom:6px}
+.feature p{margin-top:14px}
+.thumbs{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:20px}
+.thumbs.tri{grid-template-columns:repeat(3,1fr)}
+.feature.film{grid-template-columns:minmax(0,400px) 1fr}
+.film>a,.anim>a{display:block}
+.film .btn,.anim .btn{display:inline-flex;margin-top:24px}
+.film img{aspect-ratio:731/1042}
+.feature video{display:block;width:100%;aspect-ratio:832/576;border-radius:8px;background:var(--dark)}
+img[src*="images/disaster"]{aspect-ratio:832/576!important}
+img[src*=universe]{aspect-ratio:16/10!important}
+.big+.big{margin-top:32px}
+.cap{display:flex;gap:16px;align-items:flex-start}
+.play{flex:none;width:52px;height:52px;border-radius:50%;background:var(--hot);color:#4a0424;display:grid;place-items:center}
+.play svg{width:22px;fill:currentColor}
+.award{display:inline-block;background:var(--accent);color:var(--dark);font-weight:700;font-size:.88rem;padding:3px 12px;border-radius:6px;margin-bottom:6px}
+
+.contact{background:var(--dark);color:#fff}
+.contact h2{color:var(--hot);margin-bottom:20px}
+.contact p{font-size:1.1rem;font-weight:500;margin-bottom:28px}
+.btns{display:flex;flex-wrap:wrap;gap:14px}
+.contact .btn{background:#fff;color:var(--dark)}
+.contact .btn.alt{background:var(--hot);color:#4a0424}
+.contact .btn:hover{background:var(--accent);color:var(--dark)}
+
+@media(min-width:761px) and (max-width:1000px){.stage{height:64vw}.role,.right{bottom:28px}.role{font-size:.95rem}}
+@media(max-width:760px){
+  header .name{display:none}
+  nav{width:100%;justify-content:space-between}
+  .stage{height:auto;padding-bottom:40px}
+  .stage h1{position:relative;height:40cqw}
+  .sig{font-size:15cqw;top:3cqw}
+  .word{top:11cqw}
+  .me{position:relative;top:auto;width:68cqw;height:88cqw;margin-top:-13cqw;overflow:hidden}
+  .role,.right{position:static}
+  .role{padding-top:28px}
+  .right{margin-top:12px}
+  .about,.cols,.grid{grid-template-columns:1fr}
+  .big{grid-column:auto}
+  .feature,.feature.film{grid-template-columns:1fr}
+  .thumbs{grid-template-columns:1fr 1fr;gap:12px}
+  .thumbs.tri{gap:8px}
+  .four{grid-template-columns:1fr}
+  .about .photo{justify-self:start}
+}
+@media(max-width:420px){.tools{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="name" href="#home">Alia Maysara</a>
+    <nav aria-label="Main"><a href="#about">About</a><a href="#videos">Videos</a><a href="#projects">Projects</a><a href="#contact">Contact</a></nav>
+  </div>
+</header>
+
+<main>
+<!-- ===== HERO ===== -->
+<div class="hero" id="home">
+  <div class="wrap stage">
+    <h1><span class="sig">Alia Maysara</span> <span class="word">Portfolio</span></h1>
+    <div class="me"><img src="images/profile-cutout.png" alt="Alia Maysara in a grey blazer and pastel headscarf"></div>
+    <div class="role"><p>Graphic design, video editing, content creation and game design</p><a class="btn" href="#videos">Watch my videos <svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M13 5l7 7-7 7"/></svg></a></div>
+    <div class="right"><a class="btn alt" href="#contact">Contact me <svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M13 5l7 7-7 7"/></svg></a></div>
+  </div>
+</div>
+
+<!-- ===== ABOUT ===== -->
+<section id="about">
+  <div class="wrap about">
+    <div>
+      <h2>Hi, I’m Alia</h2>
+      <!-- EDIT: tulis semula ikut cara you bercakap -->
+      <p>I’m a Creative Multimedia graduate from the German-Malaysian Institute. I design logos, packaging and covers, and I shoot and edit content.</p>
+      <p>During my internship at The A-List Malaysia, I worked on content, client proposals, and celebrity and influencer management.</p>
+      <p>I also work as a freelance content creator, making paid review content for brands.</p>
+    </div>
+    <div class="photo"><img src="images/about.jpg" alt="Alia Maysara on a beach at dusk, wearing a white headscarf and cream cardigan"></div>
+  </div>
+</section>
+
+<!-- ===== EXPERIENCE, EDUCATION, SOFTWARE, LANGUAGES ===== -->
+<section class="pink" id="experience">
+  <div class="wrap cols">
+    <div><h2 class="sm">Experience</h2>
+      <div class="entry"><div class="when">Jan to May 2025</div><h3>Intern, The A-List Malaysia</h3><p>Shot and edited content, created client proposals, and supported celebrity and influencer management.</p></div>
+      <div class="entry"><div class="when">September 2024</div><h3>Best Award, 3D Animation</h3><p>German-Malaysian Institute</p></div>
+    </div>
+    <div><h2 class="sm">Education</h2>
+      <div class="entry"><div class="when">2022 to 2025</div><h3>Diploma of Creative Multimedia</h3><p>German-Malaysian Institute. CGPA 3.02.</p></div>
+      <div class="grad"><img src="images/graduation.jpg" alt="Alia Maysara in a graduation gown holding flowers at the German-Malaysian Institute"></div>
+    </div>
+    <!-- EDIT: involvement di GMI. Letak gambar dalam folder "images" guna nama fail yang tertulis. -->
+    <div class="full"><h2 class="sm">Involvement at GMI</h2>
+      <div class="four">
+        <article><div class="shot"><img src="images/resident-assistant.jpg" alt="Student team at a registration counter at GMI" loading="lazy" onerror="this.remove()"></div><div class="when">January 2023</div><h3>Student Residents Assistant</h3><p>German-Malaysian Institute</p></article>
+        <article><div class="shot"><img src="images/facilitator.jpg" alt="Four student facilitators at GMI, two in blue team shirts" loading="lazy" onerror="this.remove()"></div><h3>Facilitator, new student intake</h3><p>German-Malaysian Institute</p></article>
+        <article><div class="shot"><img src="images/volleyball.jpg" alt="Volleyball team in yellow jerseys posing on an outdoor court" loading="lazy" onerror="this.remove()"></div><h3>Volleyball competition</h3><p>German-Malaysian Institute</p></article>
+        <article><div class="shot"><img src="images/gotong-royong.jpg" alt="Student team with rubbish bags during a gotong-royong clean-up" loading="lazy" onerror="this.remove()"></div><h3>Gotong-royong</h3><p>Community clean-up, German-Malaysian Institute</p></article>
+      </div>
+    </div>
+    <div><h2 class="sm">Software and skills</h2>
+      <ul class="tools">
+        <li><b style="background:#330000;color:#ff9a00">Ai</b>Illustrator</li>
+        <li><b style="background:#001e36;color:#31a8ff">Ps</b>Photoshop</li>
+        <li><b style="background:#00005b;color:#9999ff">Pr</b>Premiere Pro</li>
+        <li><b style="background:#fff;color:#222"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l8.2 4.75v9.5L12 21.500l-8.200-4.750v-9.500zM12 12v9.500M12 12l8.200-4.750M12 12L3.800 7.250"/></svg></b>Unity</li>
+        <li><b style="background:var(--dark);color:#fff"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h4l2-3h6l2 3h4v11H3z"/><circle cx="12" cy="13" r="3.5"/></svg></b>Photography</li>
+      </ul>
+    </div>
+    <div><h2 class="sm">Languages</h2>
+      <div class="entry"><h3>Malay</h3><p>Fluent</p></div>
+      <div class="entry"><h3>English</h3><p>Intermediate</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== VIDEOS =====
+     Letak gambar dalam folder "images" guna nama fail yang tertulis. Ia akan muncul sendiri. -->
+<section id="videos">
+  <div class="wrap">
+    <h2>Videos</h2>
+    <div class="grid">
+      <!-- PENING AAHH -->
+      <article class="item big">
+        <div class="feature film">
+          <a href="https://youtu.be/GHYQWH1a480"><img src="images/pening-aahh.jpg" alt="Poster for the short film Pening Aahh" loading="lazy"></a>
+          <div>
+            <h3>Pening Aahh</h3>
+            <div class="when">Aidilfitri short film, 2024, 15 minutes</div>
+            <p>Made by a team of six Creative Multimedia students at the German-Malaysian Institute, and published on the department’s YouTube channel.</p>
+            <a class="btn" href="https://youtu.be/GHYQWH1a480">Watch on YouTube <svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M13 5l7 7-7 7"/></svg></a>
+          </div>
+        </div>
+      </article>
+      <!-- 3D ANIMATION -->
+      <article class="item big">
+        <div class="feature anim">
+          <a href="https://www.instagram.com/reel/DAl0h-lhTLJ/"><img src="images/animation.jpg" alt="Purple castle on floating clouds from the 3D animation" loading="lazy"></a>
+          <div>
+            <div class="award">Best Award, 3D Animation</div>
+            <h3>3D animation</h3>
+            <div class="when">Kotak Filem Production, 2024</div>
+            <p><strong>My role:</strong> rendering, lighting and sound editing, in a team of two.</p>
+            <p>Shown at the Essenzip Art Exhibition at the German-Malaysian Institute.</p>
+            <a class="btn" href="https://www.instagram.com/reel/DAl0h-lhTLJ/">Watch on Instagram <svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M13 5l7 7-7 7"/></svg></a>
+          </div>
+        </div>
+      </article>
+      <!-- WAU -->
+      <article class="item big">
+        <div class="feature film">
+          <div><img src="images/wau.jpg" alt="Alia with the poster and display for her educational video about wau" loading="lazy" style="aspect-ratio:4/5"></div>
+          <div>
+            <h3>Wau</h3>
+            <div class="when">Educational video</div>
+            <p>A Creative Multimedia project at the German-Malaysian Institute about wau, the traditional Malaysian kite.</p>
+          </div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ===== PROJECTS ===== -->
+<section class="pink" id="projects">
+  <div class="wrap">
+    <h2>Projects</h2>
+    <div class="grid">
+      <!-- JOM KIRA! -->
+      <article class="item big">
+        <div class="feature">
+          <img src="images/jomkira-1-title.jpg" alt="Title screen of the Jom Kira! maths game" loading="lazy">
+          <div>
+            <h3>Jom Kira!</h3>
+            <div class="when">3D educational game, made in Unity, 2026</div>
+            <p>A jungle adventure that helps children practise maths. Players run, jump over logs and dodge coconuts to collect numbers before time runs out.</p>
+            <p>Three levels cover counting, times tables, and shapes and fractions.</p>
+            <p><strong>Solo project.</strong> I built the whole game myself for my Multimedia Authoring 2 course.</p>
+          </div>
+        </div>
+        <div class="thumbs">
+          <img src="images/jomkira-5-gameplay.jpg" alt="Gameplay on the Number Path level" loading="lazy">
+          <img src="images/jomkira-3-levels.jpg" alt="Level select screen with three levels" loading="lazy">
+          <img src="images/jomkira-4-how-to-play.jpg" alt="How to play screen for level 1" loading="lazy">
+          <img src="images/jomkira-2-story.jpg" alt="Story screen about Explorer Kiko" loading="lazy">
+        </div>
+      </article>
+      <!-- DISASTER REBUILT -->
+      <article class="item big">
+        <div class="feature">
+          <video src="images/disaster-gameplay.mp4" poster="images/disaster-board.jpg" controls muted playsinline preload="none" aria-label="Gameplay clip of the Disaster Rebuilt board game"></video>
+          <div>
+            <h3>Disaster Rebuilt</h3>
+            <div class="when">Digital board game for four players</div>
+            <p>Players roll the dice across a board of floods, earthquakes, tsunamis and haze, collecting wood, food and medical tokens along the way.</p>
+            <p>Survival cards change each turn, and teamwork spaces let players trade tokens to help each other.</p>
+            <p><strong>My role: UI designer.</strong> I designed the game’s user interface in Adobe Illustrator.</p>
+          </div>
+        </div>
+        <div class="thumbs">
+          <img src="images/disaster-card.jpg" alt="Survival card shown over the game board" loading="lazy">
+          <img src="images/disaster-helping.jpg" alt="Helping Hand card with a message from another survivor" loading="lazy">
+          <img src="images/disaster-teamwork.jpg" alt="Teamwork window for trading tokens with another player" loading="lazy">
+          <img src="images/disaster-resources.jpg" alt="You found resources window with wood, food and medical tokens" loading="lazy">
+        </div>
+      </article>
+      <!-- EXPLORE UNIVERSE -->
+      <article class="item big">
+        <div class="feature">
+          <img src="images/universe-1-title.webp" alt="Title screen of the Explore Universe quiz game" loading="lazy">
+          <div>
+            <h3>Explore Universe</h3>
+            <div class="when">Quiz game about space, made in Unity</div>
+            <p>Players answer multiple-choice questions about the Solar System and unlock trophies and medals, all set in a pixel-style night sky.</p>
+            <p><strong>Solo project.</strong> I designed and built the whole game myself.</p>
+          </div>
+        </div>
+        <div class="thumbs tri">
+          <img src="images/universe-2-question.webp" alt="Quiz question about the hottest planet with four answers" loading="lazy">
+          <img src="images/universe-3-new-reward.webp" alt="Message saying you got a new reward" loading="lazy">
+          <img src="images/universe-4-rewards.webp" alt="Reward page with trophies and medals" loading="lazy">
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- ===== CONTACT ===== -->
+<section class="contact" id="contact">
+  <div class="wrap">
+    <h2>Let’s work together</h2>
+    <p>aliamaysara291@gmail.com</p>
+    <div class="btns">
+      <a class="btn alt" href="mailto:aliamaysara291@gmail.com">Email me <svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M13 5l7 7-7 7"/></svg></a>
+      <a class="btn" href="https://www.instagram.com/aleyamysaraa/">Instagram <svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M13 5l7 7-7 7"/></svg></a>
+      <!-- EDIT: buang tanda komen bila dah ada link
+      <a class="btn" href="LINK-BEHANCE">Behance</a>
+      <a class="btn" href="LINK-RESUME">Resume</a> -->
+    </div>
+  </div>
+</section>
+</body>
+</html>
